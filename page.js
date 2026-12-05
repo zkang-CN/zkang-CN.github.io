@@ -11,6 +11,10 @@
     }
 
     const data = await response.json();
+    if (root.dataset.page === "projects" && !data.projects?.length) {
+      window.location.replace("index.html");
+      return;
+    }
     SiteRenderer.renderDetailPage(data, {
       target: root,
       page: root.dataset.page

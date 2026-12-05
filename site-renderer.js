@@ -131,7 +131,7 @@
         ordered.push(id);
       }
     });
-    return ordered;
+    return ordered.filter((id) => id !== "projects" || data.projects?.length);
   }
 
   function getNavigationItem(data, id) {
